@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tyler Gledhill | Procedural cave generator</title>
+     <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css">
+
+</head>
+<body>
+    
+    <i-- header --></i-->
+    <div class="header"id="header">
+    </div>
+
+    <i-- logo--></i-->
+    <div>
+        <h1 Class="AboutLink">Procedural cave generator</h1>
+        <img src="/Resources/Images/GameLogos/Portalis gateways logo resized.png" class ="Border ProjectPreview DrodpownMargin">
+    </div>
+
+    <i-- basic info--></i-->
+    <div>
+        <table class="Border" class = "CyanTable">
+            <tr class ="CyanTable"><td>Engine: Unreal Engine</td></tr>
+            <tr class ="CyanTable"><td>Language: C++</td></tr>
+            <tr class ="CyanTable"><td>Genre:Procedural content generation</td></tr>
+            <tr class ="CyanTable"><td>Contributors: Tyler Gledhill</td></tr>
+            <tr class ="CyanTable"><td>Project origin: University Project</td></tr>
+            <tr class ="CyanTable"><td>Project duration: 9 weeks</td></tr>
+        </table>
+    </div>
+
+    <i-- info dropdowns--></i-->
+    <div>
+        <table class="DropdownTable">
+                <tr><td><button class="DropdownTitle">Original 2D cave</button></td></tr>
+                <tr><td id = "DropdownElement" class = "content">
+                     To ensure that the system worked appropriately, I first wanted to create a 2D version of the Cellular<br>
+                     Automata system. This is simpler, which makes it easier to debug. The cave system worked from a class that<br>
+                     simulated a 2D array within a 1D array, which helps improve performance when iterating through the array, as<br>
+                     the items would be directly next to each other in memory. This is possible through the index function,<br>
+                     which takes a vector2 and converts it to a position within the 1D array.<br>
+                     <small>Visualisation of index function</small>
+                     <iframe src="" class="DropdownVideo" allowfullscreen></iframe><br>
+                     Before I can start generating the cave, I first need to fill the array with either a floor, or a wall. This is<br>
+                     the basics of a Cellular automata system. For readability, the array is an enum with either the value<br>
+                     floor or wall. I added two options to fill the array, either completely random using random stream, or<br>
+                     noise-seeded using Fractal Brownian Motion. The fractal Brownian motion system looked better, so I will be using<br>
+                     that as the default option for generation.<br>
+                    <small>Probability filled array</small>
+                    <image src="" width="340px" height="460px" class="DropdownMargin" title="Array filled with probability system"></image><br>
+                    <small>Noise-seeded array</small>
+                    <image src="" width="340px" height="460px" class="DropdownMargin" title="Array filled with noise-seeded system"></image><br>
+                    Now I can begin smoothing, which helps make the array look more like a cave. This was done in a UObject<br>
+                    outside of the class built for generating the level, to ensure that the single responsibility principle is<br>
+                    followed. The first smoothing technique is called the 4-5 rule. This follows the principles set by Conway's<br>
+                    game of life, where whether a position / cell in the array / grid is a floor/dead or a wall / alive<br>
+                    depends on it's neighbours. To apply this, I looped through the array, and counted the neighbours surrounding<br>
+                    the current position in 2D space. It is important to note that out of bounds cells are counted as walls.<br>
+                    <small>Rules for the 4-5 rule</small>
+                    <table class="BasicTable">
+                        <tr class="BasicTable">
+                            <td class="BasicTable">Current state</td>
+                            <td class="BasicTable">Ammount of wall neighbours</td>
+                            <td class="BasicTable">New state</td>
+                        </tr>
+                        <tr class="BasicTable">
+                            <td class="BasicTable">Wall</td>
+                            <td class="BasicTable">4 or more</td>
+                            <td class="BasicTable">Wall</td>
+                        </tr>
+                        <tr class="BasicTable">
+                            <td class="BasicTable">Wall</td>
+                            <td class="BasicTable">3 or fewer</td>
+                            <td class="BasicTable">Floor</td>
+                        </tr>
+                        <tr class="BasicTable">
+                            <td class="BasicTable">Floor</td>
+                            <td class="BasicTable">5 or more</td>
+                            <td class="BasicTable">Wall</td>
+                        </tr>
+                        <tr class="BasicTable">
+                            <td class="BasicTable">Floor</td>
+                            <td class="BasicTable">4 or fewer</td>
+                            <td class="BasicTable">Floor</td>
+                        </tr>
+                    </table><br>
+                    This 4-5 rule is then ran multiple times to allow the cave to be smoothed properly. It is worth noting that<br>
+                    the amount of runs or passes of this function, especially on bigger grids, can increase the amount of tole<br>
+                    the program takes on performance. I found that a pass amount of 5 looks good without running any<br>
+                    unnecessary passes, helping keep the processes running at a minimum.<br>
+                </td></tr>
+        </table>
+    </div>
+
+    <i-- defer attribute can be used to allow this to be imported in the header--></i-->
+    <script src="/Scripts/Dropdown.js"></script>
+    <script src="/Scripts/Header.js"></script>
+</body>
+</html>

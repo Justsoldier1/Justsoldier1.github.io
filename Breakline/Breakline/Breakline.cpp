@@ -12,6 +12,7 @@ int main()
 {
     //User input
     std::cout << "Example paragraph: " << examplepara << "\n";
+    std::cout << "I am using a breakline of 108 for my portfolio\n";
     std::cout << "Enter the paragraph: ";
     std::cin.ignore();
     std::getline(std::cin, paragraph);
@@ -31,6 +32,7 @@ int main()
                     //Removes the space, and inserts a breakline in it's place
                     paragraph[x] = NULL;
                     paragraph.insert(x, breaksyntax);
+                    paragraph.insert(x + breaksyntax.length(), "\n");
                     foundspace = true;
                     break;
                 }
