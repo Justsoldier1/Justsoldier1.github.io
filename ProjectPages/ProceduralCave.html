@@ -93,6 +93,24 @@
                     the amount of runs or passes of this function, especially on bigger grids, can increase the amount of tole<br>
                     the program takes on performance. I found that a pass amount of 5 looks good without running any<br>
                     unnecessary passes, helping keep the processes running at a minimum.<br>
+
+                    This system has a flaw however, which is that there is no control over where floors and walls can be. This<br>
+                    can result in separate areas or chambers, that are disconnected, which means that they are not accessible.<br>
+                    There a couple of ways I could fix this, by either carving hallways to connect these areas, or only<br>
+                    keeping the largest chamber. The easiest system to implement, and the one that would be best for performance,<br>
+                    is to keep only the largest chamber. I first mapped each individual chamber, and found the largest one.<br>
+                    Now, I can just make a new array filled with walls, and copy the floor cells from the largest region, and<br>
+                    I have a single chamber cave.<br>
+                    <small>Final 2D cave</small>
+                    <image src="" width="340px" height="460px" class="DropdownMargin" title="Array filled with noise-seeded system"></image><br>
+                </td></tr>
+                <tr><td><button class="DropdownTitle">Displaying the cave</button></td></tr>
+                <tr><td id = "DropdownElement" class = "content">
+
+                </td></tr>
+                <tr><td><button class="DropdownTitle">Creating the cave mesh</button></td></tr>
+                <tr><td id = "DropdownElement" class = "content">
+                    
                 </td></tr>
         </table>
     </div>
